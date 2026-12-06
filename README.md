@@ -690,6 +690,35 @@ Grupos** para que los estudiantes puedan verlos.
 
 ---
 
+## Módulos de Límites · 100 ejercicios cada uno
+
+Dos seeds adicionales crean módulos publicados con 100 límites numéricos cada
+uno, `randomize_exercises = false` y `exercises_per_student = 0` (el banco
+completo para cada estudiante):
+
+| Archivo | Slug | Contenido |
+| --- | --- | --- |
+| `supabase/seed-limites-factorizacion-100.sql` | `limites-factorizacion-100` | 100 límites de funciones racionales con indeterminación `0/0` que se resuelven **solo factorizando** el numerador y el denominador. |
+| `supabase/seed-limites-factorizacion-racionalizacion-100.sql` | `limites-factorizacion-racionalizacion-100` | 100 límites que combinan **factorización** (50) y **racionalización** con el conjugado (50); algunos ejercicios usan ambas técnicas. |
+
+Todos los enunciados usan notación LaTeX, la respuesta es numérica y la
+explicación muestra el desarrollo completo. Las respuestas enteras usan
+tolerancia `0,000001`; las fraccionarias, `0,001`.
+
+Para regenerar ambos archivos de forma determinista:
+
+```bash
+npm run limites:seeds
+```
+
+El generador está en
+[`scripts/generar-seeds-limites.js`](scripts/generar-seeds-limites.js) y verifica
+numéricamente cada límite evaluando la función original cerca del punto antes de
+escribir el SQL. Después de ejecutar los seeds, asigna los módulos a un grupo
+desde **Administración → Grupos**.
+
+---
+
 ## Evaluación imprimible de 45 minutos
 
 La carpeta [`public/docs`](public/docs) contiene una evaluación lista para
@@ -774,6 +803,8 @@ math-server/
 │  ├─ seed-trigonometria-100.sql  # Módulo con 100 ejercicios de triángulos rectángulos
 │  ├─ seed-decimales-fracciones-100.sql  # Módulo con 100 conversiones a fracciones
 │  ├─ seed-funciones-trigonometricas-100.sql  # Módulo de seno y coseno
+│  ├─ seed-limites-factorizacion-100.sql  # Límites resueltos solo por factorización
+│  ├─ seed-limites-factorizacion-racionalizacion-100.sql  # Límites con factorización y racionalización
 │  ├─ migration-student-variants.sql  # Columnas para variantes
 │  ├─ migration-groups-timing.sql     # Grupos, notas y tiempos
 │  ├─ migration-module-visibility.sql # Visibilidad estricta por grupos
@@ -799,7 +830,8 @@ math-server/
 │  ├─ generar-evaluacion.js      # Generador del examen y solucionario en PDF
 │  ├─ generar-evaluacion-word.js # Generador de las cuatro versiones Word
 │  ├─ factorizacion-bank.js      # Lectura del banco de Factorización
-│  └─ latex-to-text.js           # Conversión de LaTeX a Unicode para Word
+│  ├─ latex-to-text.js           # Conversión de LaTeX a Unicode para Word
+│  └─ generar-seeds-limites.js   # Generador de los dos módulos de límites
 ├─ .env.example
 ├─ netlify.toml           # Configuración de despliegue en Netlify
 ├─ .nvmrc                 # Versión de Node para Netlify
