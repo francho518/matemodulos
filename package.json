@@ -10,7 +10,8 @@
     "evaluacion:pdf": "node scripts/generar-evaluacion.js",
     "evaluacion:word": "node scripts/generar-evaluacion-word.js",
     "calculo:seeds": "node scripts/generar-seeds-calculo.js",
-    "limites:seeds": "node scripts/generar-seeds-limites.js"
+    "limites:seeds": "node scripts/generar-seeds-limites.js",
+    "algebra:seeds": "node scripts/generar-seeds-algebra.js"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

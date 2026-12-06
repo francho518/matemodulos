@@ -719,6 +719,37 @@ desde **Administración → Grupos**.
 
 ---
 
+## Módulos de Álgebra · 100 ejercicios cada uno
+
+Dos seeds adicionales crean módulos publicados con 100 ejercicios de álgebra
+cada uno, `randomize_exercises = false` y `exercises_per_student = 0`:
+
+| Archivo | Slug | Contenido |
+| --- | --- | --- |
+| `supabase/seed-expresiones-algebraicas-100.sql` | `expresiones-algebraicas-100` | 100 ejercicios de **opción múltiple** para simplificar expresiones: términos semejantes, propiedad distributiva, suma y resta de polinomios, multiplicación de monomios y producto de binomios. |
+| `supabase/seed-evaluacion-expresiones-algebraicas-100.sql` | `evaluacion-expresiones-algebraicas-100` | 100 ejercicios con **respuesta numérica** para evaluar expresiones lineales, cuadráticas, con dos variables, distributivas, productos de binomios y expresiones racionales. |
+
+En el módulo de opción múltiple cada pregunta tiene una sola respuesta correcta
+y las otras tres recogen errores frecuentes de signos, coeficientes o
+exponentes. En el módulo de evaluación se sustituyen valores enteros, también
+negativos, y las respuestas enteras usan tolerancia `0,000001`; las
+fraccionarias, `0,001`.
+
+Para regenerar ambos archivos de forma determinista:
+
+```bash
+npm run algebra:seeds
+```
+
+El generador está en
+[`scripts/generar-seeds-algebra.js`](scripts/generar-seeds-algebra.js),
+comprueba que las cuatro opciones de cada pregunta sean distintas y que los
+distractores no sean equivalentes a la respuesta correcta, y verifica
+numéricamente cada evaluación. Después de ejecutar los seeds, asigna los
+módulos a un grupo desde **Administración → Grupos**.
+
+---
+
 ## Evaluación imprimible de 45 minutos
 
 La carpeta [`public/docs`](public/docs) contiene una evaluación lista para
@@ -805,6 +836,8 @@ math-server/
 │  ├─ seed-funciones-trigonometricas-100.sql  # Módulo de seno y coseno
 │  ├─ seed-limites-factorizacion-100.sql  # Límites resueltos solo por factorización
 │  ├─ seed-limites-factorizacion-racionalizacion-100.sql  # Límites con factorización y racionalización
+│  ├─ seed-expresiones-algebraicas-100.sql  # Simplificación de expresiones (opción múltiple)
+│  ├─ seed-evaluacion-expresiones-algebraicas-100.sql  # Evaluación numérica de expresiones
 │  ├─ migration-student-variants.sql  # Columnas para variantes
 │  ├─ migration-groups-timing.sql     # Grupos, notas y tiempos
 │  ├─ migration-module-visibility.sql # Visibilidad estricta por grupos
@@ -831,7 +864,8 @@ math-server/
 │  ├─ generar-evaluacion-word.js # Generador de las cuatro versiones Word
 │  ├─ factorizacion-bank.js      # Lectura del banco de Factorización
 │  ├─ latex-to-text.js           # Conversión de LaTeX a Unicode para Word
-│  └─ generar-seeds-limites.js   # Generador de los dos módulos de límites
+│  ├─ generar-seeds-limites.js   # Generador de los dos módulos de límites
+│  └─ generar-seeds-algebra.js   # Generador de los dos módulos de álgebra
 ├─ .env.example
 ├─ netlify.toml           # Configuración de despliegue en Netlify
 ├─ .nvmrc                 # Versión de Node para Netlify
