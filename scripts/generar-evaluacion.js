@@ -1487,7 +1487,12 @@ async function main() {
   console.log(`  Total: ${ITEMS.length} ítems · ${total} puntos · 45 minutos`);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
+
+// Contenido reutilizable por el generador de la versión Word.
+module.exports = { ITEMS, SECTIONS, INSTRUCTIONS };

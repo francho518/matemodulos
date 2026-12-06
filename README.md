@@ -726,6 +726,40 @@ El generador está en
 fuentes DejaVu Sans incluidas en [`scripts/fonts`](scripts/fonts) para que las
 fórmulas, los ángulos y los símbolos matemáticos se impriman correctamente.
 
+### Versión en Word
+
+La misma evaluación se entrega en **cuatro versiones distintas (A, B, C y D)**,
+cada una con su solucionario, en la carpeta
+[`public/docs/evaluacion-word`](public/docs/evaluacion-word):
+
+- `evaluacion-45-minutos-version-A.docx` … `version-D.docx`: examen para los
+  estudiantes.
+- `evaluacion-45-minutos-version-A-solucionario.docx` … `version-D-solucionario.docx`:
+  respuestas y procedimientos para el docente.
+- [`evaluacion-word.zip`](public/docs/evaluacion-word.zip): las ocho descargas
+  en un solo archivo.
+
+Los ítems de Factorización se toman del banco de 100 ejercicios y los de
+Trigonometría y Funciones trigonométricas se reutilizan de la versión PDF, de
+modo que ambos formatos evalúan el mismo contenido. Los ejercicios cambian
+entre versiones para reducir las copias en el aula.
+
+Para regenerar los ocho documentos Word:
+
+```bash
+npm run evaluacion:word
+```
+
+El generador está en
+[`scripts/generar-evaluacion-word.js`](scripts/generar-evaluacion-word.js) y
+convierte las fórmulas LaTeX a Unicode con
+[`scripts/latex-to-text.js`](scripts/latex-to-text.js). Después de regenerar,
+actualiza el ZIP con:
+
+```bash
+cd public/docs && zip -r evaluacion-word.zip evaluacion-word
+```
+
 ---
 
 ## Estructura del proyecto
@@ -758,11 +792,14 @@ math-server/
 │  ├─ lib/                # Cliente Supabase, tipos, utilidades y selección
 │  └─ middleware.ts       # Refresco de sesión y rutas protegidas
 ├─ public/
-│  ├─ docs/               # Evaluación imprimible y solucionario
+│  ├─ docs/               # Evaluación imprimible (PDF y Word) y solucionarios
 │  └─ images/             # Logo institucional
 ├─ scripts/
 │  ├─ fonts/              # DejaVu Sans para generar los PDF
-│  └─ generar-evaluacion.js # Generador del examen y del solucionario
+│  ├─ generar-evaluacion.js      # Generador del examen y solucionario en PDF
+│  ├─ generar-evaluacion-word.js # Generador de las cuatro versiones Word
+│  ├─ factorizacion-bank.js      # Lectura del banco de Factorización
+│  └─ latex-to-text.js           # Conversión de LaTeX a Unicode para Word
 ├─ .env.example
 ├─ netlify.toml           # Configuración de despliegue en Netlify
 ├─ .nvmrc                 # Versión de Node para Netlify
