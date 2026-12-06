@@ -56,6 +56,35 @@ body {
   @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
 }
 
+/* Nieve de la página principal */
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 0px), 112vh, 0);
+  }
+}
+
+@keyframes snow-sway {
+  0% {
+    transform: translateX(-6px) rotate(-8deg);
+  }
+  100% {
+    transform: translateX(6px) rotate(8deg);
+  }
+}
+
+.snowflake {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+
 .katex {
   font-size: 1.02em;
 }

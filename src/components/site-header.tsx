@@ -40,14 +40,52 @@ export async function SiteHeader() {
           className="flex items-center gap-3"
           aria-label="Mate Dual Brücke"
         >
-          <Image
-            src="/images/crisfe-logo.png"
-            alt="Colegios CRISFE"
-            width={150}
-            height={42}
-            className="h-9 w-auto"
-            priority
-          />
+          <span className="relative inline-flex shrink-0">
+            <Image
+              src="/images/crisfe-logo.png"
+              alt="Colegios CRISFE"
+              width={150}
+              height={42}
+              className="h-9 w-auto"
+              priority
+            />
+            {/* Gorro navideño sobre el símbolo del colegio */}
+            <svg
+              viewBox="0 0 64 54"
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-3 right-[26px] h-auto w-[28px] -rotate-6 drop-shadow-[0_1px_2px_rgba(11,42,74,0.35)]"
+            >
+              <path
+                d="M10 42C14 27 29 16 51 8c-4 11-7 23-2 34Z"
+                fill="#d62828"
+              />
+              <path
+                d="M18 36c5-9 14-16 25-23"
+                fill="none"
+                stroke="#f87171"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <circle
+                cx="53"
+                cy="9"
+                r="8"
+                fill="#ffffff"
+                stroke="#cbd5e1"
+                strokeWidth="1.4"
+              />
+              <rect
+                x="4"
+                y="38"
+                width="47"
+                height="13"
+                rx="6.5"
+                fill="#ffffff"
+                stroke="#cbd5e1"
+                strokeWidth="1.4"
+              />
+            </svg>
+          </span>
           <span className="hidden h-7 w-px bg-slate-200 md:block" />
           <span className="hidden text-sm font-bold tracking-tight text-brand-navy md:block">
             Mate <span className="text-brand-teal">Dual Brücke</span>

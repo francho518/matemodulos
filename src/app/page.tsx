@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Snowfall } from "@/components/snowfall";
 
 const steps = [
   {
@@ -86,6 +87,8 @@ const formulas = [
 export default function HomePage() {
   return (
     <div className="overflow-hidden bg-white">
+      <Snowfall />
+
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-deep">
         <div
@@ -110,9 +113,9 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 select-none overflow-hidden font-serif"
           aria-hidden="true"
         >
-          {floatingSymbols.map((item) => (
+          {floatingSymbols.map((item, index) => (
             <span
-              key={item.symbol}
+              key={`${item.symbol}-${index}`}
               className={`absolute font-bold text-white/[0.07] ${item.className}`}
             >
               {item.symbol}
